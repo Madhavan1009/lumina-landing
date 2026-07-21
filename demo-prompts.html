@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Claude Code Crash Course — Demo Prompts</title>
+<style>
+  :root {
+    --blue-50: #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-200: #bfdbfe;
+    --blue-300: #93c5fd;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-800: #1e40af;
+    --blue-900: #1e3a8a;
+    --ink: #0f172a;
+    --slate: #475569;
+    --slate-light: #64748b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(160deg, #eff6ff 0%, #dbeafe 40%, #eff6ff 100%);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--blue-600);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--blue-700), var(--blue-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+
+  header p {
+    color: var(--slate);
+    margin-top: 8px;
+    font-size: 1.05rem;
+  }
+
+  /* Step card */
+  .step {
+    background: #fff;
+    border: 1px solid var(--blue-100);
+    border-radius: 16px;
+    margin-bottom: 26px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(30, 64, 175, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .step:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(30, 64, 175, 0.14);
+  }
+
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 24px 16px;
+    background: linear-gradient(90deg, var(--blue-50), #fff);
+    border-bottom: 1px solid var(--blue-100);
+  }
+  .num {
+    flex: none;
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+    color: #fff;
+    font-weight: 800;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+  }
+  .step-title { font-size: 1.2rem; font-weight: 700; color: var(--blue-900); }
+  .step-sub { font-size: 0.9rem; color: var(--slate-light); }
+
+  .step-body { padding: 18px 24px 24px; }
+
+  .prompt-box { position: relative; }
+
+  pre {
+    background: #0f2444;
+    color: #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 20px 20px;
+    padding-top: 46px;
+    font-family: "Consolas", "SF Mono", "Fira Code", monospace;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border: 1px solid var(--blue-800);
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: var(--blue-500);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .copy-btn:hover { background: var(--blue-400); }
+  .copy-btn:active { transform: scale(0.95); }
+  .copy-btn.copied { background: #16a34a; }
+  .copy-btn svg { width: 14px; height: 14px; }
+
+  .note {
+    font-size: 0.85rem;
+    color: var(--slate);
+    margin-top: 12px;
+    padding-left: 14px;
+    border-left: 3px solid var(--blue-200);
+  }
+  .note b { color: var(--blue-700); }
+
+  .say {
+    background: var(--blue-50);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: var(--slate);
+  }
+  .say b { color: var(--blue-800); }
+
+  footer {
+    text-align: center;
+    color: var(--slate-light);
+    font-size: 0.85rem;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.8rem; }
+    .step-head { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">Live Demo Cheat Sheet</span>
+    <h1>Claude Code Crash Course</h1>
+    <p>Copy each prompt in order — build → GitHub → deploy → cloud.</p>
+  </header>
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="num">1</div>
+      <div>
+        <div class="step-title">Build the app</div>
+        <div class="step-sub">Paste in a fresh empty folder to scaffold + run the project</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="prompt-box">
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+<pre>Build a modern, production-quality landing page for a fictional AI note-taking
+app called "Lumina" using React, TypeScript, Tailwind CSS, and Vite.
+
+Design:
+- Dark theme, premium and clean, with an indigo-to-purple gradient accent.
+- Smooth hover animations, rounded cards, subtle glows, good spacing.
+- Fully responsive (mobile, tablet, desktop) with a working mobile hamburger menu.
+
+Sections, in order:
+1. Sticky navbar: logo, nav links (Features, Pricing, FAQ), and a "Get Started" button.
+2. Hero: bold headline, subheadline, two CTA buttons, and a mock app-screenshot card.
+3. Logo cloud: "Trusted by" row of 5-6 placeholder company names.
+4. Features: 6 cards, each with a custom inline SVG icon, title, and description.
+5. How it works: 3 numbered steps.
+6. Pricing: 3 tiers (Free, Pro, Team) with a working monthly/yearly toggle.
+7. Testimonials: 3-4 quote cards with avatar initials and star ratings.
+8. FAQ: accordion that expands/collapses on click.
+9. Final CTA banner.
+10. Footer with link columns.
+
+Technical:
+- Use custom inline SVG icons only — do NOT add any icon library.
+- Split into clean, reusable components under src/components (one per file).
+- Use functional components with hooks and Tailwind utility classes only.
+
+When finished, install the dependencies and start the dev server, then tell me
+the local URL so I can open it in the browser.</pre>
+      </div>
+      <div class="say"><b>Say:</b> "One plain-English prompt — no boilerplate. Watch it scaffold the project, write every component, install dependencies, and launch it live."</div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="num">2</div>
+      <div>
+        <div class="step-title">Push to GitHub</div>
+        <div class="step-sub">Version-control + create a private repo automatically</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="prompt-box">
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+<pre>Initialize a git repository, create a sensible .gitignore, commit everything
+with a good message, then create a NEW PRIVATE GitHub repo called "lumina-landing"
+using the gh CLI and push the current branch to it. Show me the repo URL when done.</pre>
+      </div>
+      <div class="note"><b>Tip:</b> This triggers a permission prompt for the push — a great moment to say "Claude always asks before touching anything outside your machine."</div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="num">3</div>
+      <div>
+        <div class="step-title">Deploy to Netlify</div>
+        <div class="step-sub">Go live on the internet (Netlify is already logged in)</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="prompt-box">
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+<pre>Build the project for production and deploy it to Netlify using the netlify CLI
+(I'm already logged in). Run `netlify deploy --prod` and create/link a new site
+non-interactively if needed, then give me the live URL.</pre>
+      </div>
+      <div class="say"><b>Say:</b> "And now it's deployed and live — open it on your phone to prove it works from anywhere."</div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="num">4</div>
+      <div>
+        <div class="step-title">Project Memory — CLAUDE.md</div>
+        <div class="step-sub">Show how Claude "remembers" your project rules</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="prompt-box">
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+<pre>/init</pre>
+      </div>
+      <div class="note"><b>Then:</b> open the generated <b>CLAUDE.md</b>, add a rule like "Always add a comment header to new components", and ask Claude to create a new component — show it obeying the rule.</div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="num">5</div>
+      <div>
+        <div class="step-title">Iterative Editing — Add a Feature</div>
+        <div class="step-sub">Show live code editing on an existing project</div>
+      </div>
+    </div>
+    <div class="step-body">
+      <div class="prompt-box">
+        <button class="copy-btn" onclick="copyPrompt(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+<pre>Add a dark/light theme toggle to the navbar that switches the whole page theme
+and remembers the user's choice using localStorage. Keep the design consistent.</pre>
+      </div>
+      <div class="say"><b>Say:</b> "It doesn't just create — it edits real code across files and keeps the design consistent."</div>
+    </div>
+  </div>
+
+  <footer>
+    Claude Code Crash Course · Demo prompt sheet · Keep this open on a second screen while recording.
+  </footer>
+</div>
+
+<script>
+  function copyPrompt(btn) {
+    var pre = btn.parentElement.querySelector('pre');
+    var text = pre.innerText;
+    navigator.clipboard.writeText(text).then(function () {
+      var original = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> Copied!';
+      setTimeout(function () {
+        btn.classList.remove('copied');
+        btn.innerHTML = original;
+      }, 1600);
+    }).catch(function () {
+      var range = document.createRange();
+      range.selectNode(pre);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      try { document.execCommand('copy'); } catch (e) {}
+      window.getSelection().removeAllRanges();
+      btn.classList.add('copied');
+      btn.textContent = 'Copied!';
+      setTimeout(function () { btn.classList.remove('copied'); btn.textContent = 'Copy'; }, 1600);
+    });
+  }
+</script>
+</body>
+</html>
