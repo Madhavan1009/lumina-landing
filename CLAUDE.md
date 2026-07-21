@@ -44,7 +44,11 @@ Tailwind utility classes only — no CSS modules or styled-components. Two thing
 - **Gradient helpers** (`@layer utilities`): `gradient-text` (indigo→purple→fuchsia clipped text) and `gradient-accent` (the indigo→purple button/fill gradient). The brand accent is indigo-to-purple throughout.
 - **Custom animations** defined in [tailwind.config.js](tailwind.config.js): `animate-fade-up`, `animate-float`, `animate-pulse-glow`. Section entrances use `animate-fade-up`.
 
-The site is **dark-theme only** — the dark palette is hardcoded (base background `#0a0a0f` set on `body` in `index.css`), not implemented via Tailwind's `dark:` variant. `<html class="dark">` is present but the design does not branch on it; there is no light theme.
+The site supports **light and dark themes** via Tailwind's class strategy (`darkMode: 'class'` in [tailwind.config.js](tailwind.config.js)). **Light is the base and dark is the `dark:` variant** — e.g. a heading is `text-slate-900 dark:text-white`, a surface is `bg-white dark:bg-white/[0.03]`. When adding markup, always supply both: pick the light color as the base utility and add the existing dark value as a `dark:` variant. The indigo→purple accent (`gradient-text`, `gradient-accent`) is identical in both themes. One deliberate exception: the Hero app-mockup card stays dark in both themes (it reads as a product screenshot), so its inner classes have no `dark:` variants.
+
+Theme state is owned by [src/hooks/useTheme.ts](src/hooks/useTheme.ts) (toggles the `dark` class on `<html>`, persists to `localStorage['lumina-theme']`). Navbar is the only consumer/toggler. A small inline script in [index.html](index.html) applies the saved-or-system theme before paint to avoid a flash — keep it in sync if the storage key or class name changes.
+
+**Gotcha:** changing `darkMode` (or other `tailwind.config.js` fields) requires **restarting the dev server** — Tailwind reads its config at startup and HMR alone will silently keep the old strategy (dark styles then leak in via `prefers-color-scheme`).
 
 Responsive layout uses Tailwind's default breakpoints, mobile-first. The Navbar switches between desktop links and an animated hamburger menu at the `md` breakpoint.
 

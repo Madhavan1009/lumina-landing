@@ -2,7 +2,7 @@ const companies = ['Northwind', 'Acme Corp', 'Quantech', 'Vertex', 'Lumen Labs',
 
 export default function LogoCloud() {
   return (
-    <section className="border-y border-white/5 bg-white/[0.02] py-12">
+    <section className="border-y border-slate-200 bg-slate-100/60 py-12 dark:border-white/5 dark:bg-white/[0.02]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <p className="text-center text-sm font-medium uppercase tracking-wider text-slate-500">
           Trusted by fast-moving teams at
@@ -11,7 +11,7 @@ export default function LogoCloud() {
           {companies.map((name) => (
             <span
               key={name}
-              className="text-lg font-bold tracking-tight text-slate-500 grayscale transition-all duration-300 hover:text-slate-300 sm:text-xl"
+              className="text-lg font-bold tracking-tight text-slate-400 transition-all duration-300 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 sm:text-xl"
             >
               {name}
             </span>

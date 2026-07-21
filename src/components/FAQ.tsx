@@ -40,13 +40,16 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="scroll-mt-20 border-t border-white/5 bg-white/[0.02] py-20 sm:py-28">
+    <section
+      id="faq"
+      className="scroll-mt-20 border-t border-slate-200 bg-slate-100/60 py-20 dark:border-white/5 dark:bg-white/[0.02] sm:py-28"
+    >
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Frequently asked <span className="gradient-text">questions</span>
           </h2>
-          <p className="mt-4 text-lg text-slate-400">
+          <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
             Everything you need to know before you get started.
           </p>
         </div>
@@ -58,7 +61,9 @@ export default function FAQ() {
               <div
                 key={faq.question}
                 className={`overflow-hidden rounded-xl border transition-colors duration-300 ${
-                  isOpen ? 'border-indigo-500/30 bg-white/[0.04]' : 'border-white/10 bg-white/[0.02]'
+                  isOpen
+                    ? 'border-indigo-300 bg-indigo-50/60 dark:border-indigo-500/30 dark:bg-white/[0.04]'
+                    : 'border-slate-200 bg-white dark:border-white/10 dark:bg-white/[0.02]'
                 }`}
               >
                 <button
@@ -67,9 +72,11 @@ export default function FAQ() {
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left"
                 >
-                  <span className="text-base font-semibold text-white">{faq.question}</span>
+                  <span className="text-base font-semibold text-slate-900 dark:text-white">
+                    {faq.question}
+                  </span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-indigo-300 transition-transform duration-300 ${
+                    className={`h-5 w-5 shrink-0 text-indigo-600 transition-transform duration-300 dark:text-indigo-300 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -80,7 +87,7 @@ export default function FAQ() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 pb-5 text-sm leading-relaxed text-slate-400">
+                    <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                       {faq.answer}
                     </p>
                   </div>

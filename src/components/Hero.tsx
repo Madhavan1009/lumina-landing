@@ -5,23 +5,23 @@ export default function Hero() {
     <section className="relative overflow-hidden">
       {/* Ambient glows */}
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-[-10rem] h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-indigo-600/20 blur-[120px] animate-pulse-glow" />
-        <div className="absolute right-[-6rem] top-40 h-72 w-72 rounded-full bg-fuchsia-600/20 blur-[100px] animate-pulse-glow" />
+        <div className="absolute left-1/2 top-[-10rem] h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-indigo-500/20 blur-[120px] animate-pulse-glow dark:bg-indigo-600/20" />
+        <div className="absolute right-[-6rem] top-40 h-72 w-72 rounded-full bg-fuchsia-500/20 blur-[100px] animate-pulse-glow dark:bg-fuchsia-600/20" />
       </div>
 
       <div className="mx-auto max-w-7xl px-5 pb-16 pt-16 sm:px-8 sm:pt-24 lg:pb-28">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="mb-6 inline-flex animate-fade-up items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-slate-300 backdrop-blur">
-            <SparkleIcon className="h-4 w-4 text-indigo-400" />
+          <div className="mb-6 inline-flex animate-fade-up items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-4 py-1.5 text-sm text-slate-600 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+            <SparkleIcon className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
             <span>Now with AI-powered recall</span>
           </div>
 
-          <h1 className="animate-fade-up text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <h1 className="animate-fade-up text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-7xl">
             The notes app that{' '}
             <span className="gradient-text">thinks with you</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl animate-fade-up text-lg leading-relaxed text-slate-400 sm:text-xl">
+          <p className="mx-auto mt-6 max-w-2xl animate-fade-up text-lg leading-relaxed text-slate-600 dark:text-slate-400 sm:text-xl">
             Lumina captures your ideas, connects them automatically, and surfaces the right
             thought at the right moment — so your best thinking is always within reach.
           </p>
@@ -36,7 +36,7 @@ export default function Hero() {
             </a>
             <a
               href="#how"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur transition-all duration-300 hover:bg-white/10 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-base font-semibold text-slate-900 shadow-sm transition-all duration-300 hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-white dark:shadow-none dark:backdrop-blur dark:hover:bg-white/10 sm:w-auto"
             >
               <PlayIcon className="h-5 w-5" />
               Watch demo
@@ -48,10 +48,10 @@ export default function Hero() {
           </p>
         </div>
 
-        {/* Mock app screenshot */}
+        {/* Mock app screenshot — intentionally dark in both themes (product UI) */}
         <div className="relative mx-auto mt-16 max-w-5xl animate-fade-up">
           <div className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-indigo-500/30 to-purple-600/30 blur-2xl" />
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d15] shadow-2xl shadow-black/50">
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d15] shadow-2xl shadow-black/30 ring-1 ring-black/5 dark:shadow-black/50">
             {/* Window bar */}
             <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3">
               <span className="h-3 w-3 rounded-full bg-red-400/80" />

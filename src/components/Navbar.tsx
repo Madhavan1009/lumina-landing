@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { LogoMark, MenuIcon, CloseIcon } from './Icons'
+import { LogoMark, MenuIcon, CloseIcon, SunIcon, MoonIcon } from './Icons'
+import { useTheme } from '../hooks/useTheme'
 
 const navLinks = [
   { label: 'Features', href: '#features' },
@@ -10,6 +11,7 @@ const navLinks = [
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -18,18 +20,35 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const ThemeToggle = ({ className = '' }: { className?: string }) => (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+      className={`rounded-full p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white ${className}`}
+    >
+      {theme === 'dark' ? (
+        <SunIcon className="h-5 w-5" />
+      ) : (
+        <MoonIcon className="h-5 w-5" />
+      )}
+    </button>
+  )
+
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-white/10 bg-[#0a0a0f]/80 backdrop-blur-xl'
+          ? 'border-b border-slate-200 bg-slate-50/80 backdrop-blur-xl dark:border-white/10 dark:bg-[#0a0a0f]/80'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
         <a href="#" className="group flex items-center gap-2.5">
           <LogoMark className="h-8 w-8 transition-transform duration-300 group-hover:scale-110" />
-          <span className="text-lg font-bold tracking-tight text-white">Lumina</span>
+          <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+            Lumina
+          </span>
         </a>
 
         {/* Desktop nav */}
@@ -38,17 +57,18 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
+              className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
           <a
             href="#"
-            className="text-sm font-medium text-slate-300 transition-colors hover:text-white"
+            className="ml-1 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           >
             Sign in
           </a>
@@ -60,21 +80,24 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="rounded-lg p-2 text-slate-200 transition-colors hover:bg-white/10 md:hidden"
-        >
-          {open ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
-        </button>
+        {/* Mobile controls */}
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="rounded-lg p-2 text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/10"
+          >
+            {open ? <CloseIcon className="h-6 w-6" /> : <MenuIcon className="h-6 w-6" />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
       <div
-        className={`overflow-hidden border-t border-white/10 bg-[#0a0a0f]/95 backdrop-blur-xl transition-[max-height] duration-300 ease-in-out md:hidden ${
+        className={`overflow-hidden border-t border-slate-200 bg-slate-50/95 backdrop-blur-xl transition-[max-height] duration-300 ease-in-out dark:border-white/10 dark:bg-[#0a0a0f]/95 md:hidden ${
           open ? 'max-h-96' : 'max-h-0 border-t-0'
         }`}
       >
@@ -84,16 +107,16 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-3 text-base font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
+              className="rounded-lg px-3 py-3 text-base font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-white/5 dark:hover:text-white"
             >
               {link.label}
             </a>
           ))}
-          <div className="mt-2 flex flex-col gap-2 border-t border-white/10 pt-4">
+          <div className="mt-2 flex flex-col gap-2 border-t border-slate-200 pt-4 dark:border-white/10">
             <a
               href="#"
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-2.5 text-center text-base font-medium text-slate-200 transition-colors hover:bg-white/5"
+              className="rounded-lg px-3 py-2.5 text-center text-base font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/5"
             >
               Sign in
             </a>
