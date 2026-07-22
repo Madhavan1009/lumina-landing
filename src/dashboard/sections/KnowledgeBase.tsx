@@ -94,6 +94,24 @@ export default function KnowledgeBase() {
                 <CheckRow label="Embedding completed" done={d.progress === 100} />
                 <CheckRow label="Vector DB synced" done={d.synced} />
               </div>
+
+              {/* Owner + last-updated column */}
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full brand-fill text-[10px] font-bold text-white">
+                    {d.owner
+                      .split(' ')
+                      .map((p) => p[0])
+                      .join('')}
+                  </span>
+                  <span className="truncate text-xs text-slate-400" title={d.owner}>
+                    {d.owner}
+                  </span>
+                </div>
+                <span className="shrink-0 whitespace-nowrap text-[11px] text-slate-500">
+                  {d.updated}
+                </span>
+              </div>
             </GlassCard>
           )
         })}

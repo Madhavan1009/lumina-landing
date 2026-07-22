@@ -76,14 +76,14 @@ export default function Sidebar({ open, onClose }: Props) {
                 }`}
               >
                 {isActive && (
-                  <span className="absolute inset-0 rounded-xl border border-white/10 bg-gradient-to-r from-violet-500/20 via-blue-500/15 to-cyan-500/10" />
+                  <span className="absolute inset-0 rounded-xl border border-white/10 bg-gradient-to-r from-emerald-500/20 via-teal-500/15 to-cyan-500/10" />
                 )}
                 {isActive && (
                   <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full brand-fill" />
                 )}
                 <Icon
                   className={`relative h-[18px] w-[18px] ${
-                    isActive ? 'text-violet-300' : ''
+                    isActive ? 'text-emerald-300' : ''
                   }`}
                 />
                 <span className="relative flex-1 text-left">{label}</span>
@@ -99,8 +99,8 @@ export default function Sidebar({ open, onClose }: Props) {
 
         {/* Upgrade card */}
         <div className="p-3">
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-violet-600/20 via-blue-600/10 to-transparent p-4">
-            <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-violet-500/30 blur-2xl" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-emerald-600/20 via-teal-600/10 to-transparent p-4">
+            <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full bg-emerald-500/30 blur-2xl" />
             <div className="relative flex items-center gap-2 text-white">
               <RocketIcon className="h-4 w-4 text-cyan-300" />
               <p className="text-sm font-semibold">Nebula Pro</p>

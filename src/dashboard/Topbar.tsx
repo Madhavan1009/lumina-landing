@@ -31,7 +31,7 @@ export default function Topbar({ onMenu }: Props) {
         <input
           type="text"
           placeholder="Search documents, agents, projects…"
-          className="h-10 w-full rounded-xl border border-white/[0.08] bg-white/[0.03] pl-10 pr-16 text-sm text-slate-200 placeholder:text-slate-500 outline-none transition-colors focus:border-violet-500/40 focus:bg-white/[0.05]"
+          className="h-10 w-full rounded-xl border border-white/[0.08] bg-white/[0.03] pl-10 pr-16 text-sm text-slate-200 placeholder:text-slate-500 outline-none transition-colors focus:border-emerald-500/40 focus:bg-white/[0.05]"
         />
         <kbd className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-white/10 bg-white/[0.05] px-1.5 py-0.5 text-[10px] font-medium text-slate-400 sm:block">
           ⌘K
@@ -53,7 +53,7 @@ export default function Topbar({ onMenu }: Props) {
 
         {/* Profile */}
         <button className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] py-1.5 pl-1.5 pr-2.5 transition-colors hover:bg-white/[0.06]">
-          <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-violet-500 to-cyan-500 text-xs font-bold text-white">
+          <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-emerald-500 to-cyan-500 text-xs font-bold text-white">
             MA
           </span>
           <span className="hidden text-left leading-tight sm:block">

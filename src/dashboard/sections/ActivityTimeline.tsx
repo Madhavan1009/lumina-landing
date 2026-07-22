@@ -42,7 +42,7 @@ export default function ActivityTimeline() {
         className="relative"
       >
         {/* vertical rail */}
-        <span className="absolute left-[19px] top-2 bottom-2 w-px bg-gradient-to-b from-violet-500/40 via-white/10 to-transparent" />
+        <span className="absolute left-[19px] top-2 bottom-2 w-px bg-gradient-to-b from-emerald-500/40 via-white/10 to-transparent" />
 
         {activity.map((a) => {
           const { icon: Icon, color } = meta[a.kind]

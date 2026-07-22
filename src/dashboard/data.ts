@@ -87,6 +87,8 @@ export interface Doc {
   chunks: number
   progress: number // 0-100 embedding progress
   synced: boolean
+  owner: string // team member who uploaded the doc
+  updated: string // relative last-updated timestamp
   icon: Icon
   color: string // icon tile color
 }
@@ -100,6 +102,8 @@ export const documents: Doc[] = [
     chunks: 342,
     progress: 100,
     synced: true,
+    owner: 'Priya Nair',
+    updated: '2 min ago',
     icon: PdfIcon,
     color: 'text-rose-400 bg-rose-500/10 ring-rose-500/20',
   },
@@ -111,6 +115,8 @@ export const documents: Doc[] = [
     chunks: 128,
     progress: 100,
     synced: true,
+    owner: 'Marcus Reed',
+    updated: '1 hr ago',
     icon: WordIcon,
     color: 'text-blue-400 bg-blue-500/10 ring-blue-500/20',
   },
@@ -122,6 +128,8 @@ export const documents: Doc[] = [
     chunks: 512,
     progress: 68,
     synced: false,
+    owner: 'Elena Vargas',
+    updated: '6 min ago',
     icon: CsvIcon,
     color: 'text-emerald-400 bg-emerald-500/10 ring-emerald-500/20',
   },
@@ -133,6 +141,8 @@ export const documents: Doc[] = [
     chunks: 96,
     progress: 100,
     synced: true,
+    owner: 'David Kim',
+    updated: '3 hr ago',
     icon: PptIcon,
     color: 'text-orange-400 bg-orange-500/10 ring-orange-500/20',
   },
@@ -144,6 +154,8 @@ export const documents: Doc[] = [
     chunks: 74,
     progress: 100,
     synced: true,
+    owner: 'Sofia Alvarez',
+    updated: 'Yesterday',
     icon: MarkdownIcon,
     color: 'text-cyan-400 bg-cyan-500/10 ring-cyan-500/20',
   },
@@ -155,8 +167,49 @@ export const documents: Doc[] = [
     chunks: 0,
     progress: 0,
     synced: false,
+    owner: 'Priya Nair',
+    updated: '5 hr ago',
     icon: PdfIcon,
     color: 'text-rose-400 bg-rose-500/10 ring-rose-500/20',
+  },
+  {
+    name: 'Product-Roadmap-H2-2026.pptx',
+    type: 'PowerPoint',
+    size: '11.7 MB',
+    status: 'Completed',
+    chunks: 118,
+    progress: 100,
+    synced: true,
+    owner: 'David Kim',
+    updated: '2 hr ago',
+    icon: PptIcon,
+    color: 'text-orange-400 bg-orange-500/10 ring-orange-500/20',
+  },
+  {
+    name: 'model-eval-results.csv',
+    type: 'CSV',
+    size: '6.4 MB',
+    status: 'Processing',
+    chunks: 288,
+    progress: 41,
+    synced: false,
+    owner: 'Elena Vargas',
+    updated: '18 min ago',
+    icon: CsvIcon,
+    color: 'text-emerald-400 bg-emerald-500/10 ring-emerald-500/20',
+  },
+  {
+    name: 'Data-Processing-Agreement.docx',
+    type: 'Word',
+    size: '742 KB',
+    status: 'Completed',
+    chunks: 64,
+    progress: 100,
+    synced: true,
+    owner: 'Marcus Reed',
+    updated: 'Yesterday',
+    icon: WordIcon,
+    color: 'text-blue-400 bg-blue-500/10 ring-blue-500/20',
   },
 ]
 
