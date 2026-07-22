@@ -1,4 +1,5 @@
 import { ArrowRight } from './Icons'
+import Reveal from './Reveal'
 
 export default function CTA() {
   return (
@@ -11,7 +12,7 @@ export default function CTA() {
             <div className="absolute right-1/4 bottom-0 h-64 w-64 translate-x-1/2 rounded-full bg-fuchsia-500/30 blur-[100px]" />
           </div>
 
-          <div className="relative">
+          <Reveal className="relative">
             <h2 className="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
               Start thinking in <span className="gradient-text">light</span>
             </h2>
@@ -34,7 +35,7 @@ export default function CTA() {
                 Explore features
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

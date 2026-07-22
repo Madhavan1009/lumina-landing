@@ -1,4 +1,5 @@
 import { StarIcon } from './Icons'
+import Reveal from './Reveal'
 
 type Testimonial = {
   quote: string
@@ -47,20 +48,20 @@ export default function Testimonials() {
   return (
     <section className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Loved by <span className="gradient-text">thinkers everywhere</span>
           </h2>
           <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
             Join over 100,000 people who trust Lumina with their best ideas.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
-          {testimonials.map((t) => (
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {testimonials.map((t, i) => (
+            <Reveal key={t.name} delay={(i % 2) * 90} className="h-full">
             <figure
-              key={t.name}
-              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-200/60 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.05] dark:hover:shadow-none"
+              className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-200/60 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:border-white/20 dark:hover:bg-white/[0.05] dark:hover:shadow-none"
             >
               <div className="mb-4 flex gap-1 text-amber-400">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -84,6 +85,7 @@ export default function Testimonials() {
                 </div>
               </figcaption>
             </figure>
+            </Reveal>
           ))}
         </div>
       </div>

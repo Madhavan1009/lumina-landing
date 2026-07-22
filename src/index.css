@@ -10,6 +10,21 @@
     @apply bg-slate-50 text-slate-700 antialiased transition-colors duration-300 dark:bg-[#0a0a0f] dark:text-slate-200;
     font-feature-settings: 'cv11', 'ss01';
   }
+
+  /* Respect users who prefer reduced motion: neutralize animations,
+     transitions, and smooth scrolling site-wide. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer utilities {

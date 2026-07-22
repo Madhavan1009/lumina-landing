@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CheckIcon } from './Icons'
+import Reveal from './Reveal'
 
 type Tier = {
   name: string
@@ -58,14 +59,14 @@ export default function Pricing() {
   return (
     <section id="pricing" className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Simple, <span className="gradient-text">transparent</span> pricing
           </h2>
           <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
             Start free. Upgrade when you're ready. Cancel anytime.
           </p>
-        </div>
+        </Reveal>
 
         {/* Toggle */}
         <div className="mt-10 flex items-center justify-center gap-4">
@@ -106,17 +107,17 @@ export default function Pricing() {
 
         {/* Tiers */}
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {tiers.map((tier) => {
+          {tiers.map((tier, i) => {
             const price = yearly ? tier.yearly : tier.monthly
             return (
-              <div
-                key={tier.name}
-                className={`relative flex flex-col rounded-2xl p-7 transition-all duration-300 ${
-                  tier.featured
-                    ? 'border border-indigo-400 bg-gradient-to-b from-indigo-500/10 to-transparent shadow-xl shadow-indigo-500/10 dark:border-indigo-500/40 lg:-translate-y-3'
-                    : 'border border-slate-200 bg-white shadow-sm hover:border-slate-300 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:border-white/20'
-                }`}
-              >
+              <Reveal key={tier.name} delay={i * 100} className="h-full">
+                <div
+                  className={`relative flex h-full flex-col rounded-2xl p-7 transition-all duration-300 ${
+                    tier.featured
+                      ? 'border border-indigo-400 bg-gradient-to-b from-indigo-500/10 to-transparent shadow-xl shadow-indigo-500/10 dark:border-indigo-500/40 lg:-translate-y-3'
+                      : 'border border-slate-200 bg-white shadow-sm hover:border-slate-300 dark:border-white/10 dark:bg-white/[0.03] dark:shadow-none dark:hover:border-white/20'
+                  }`}
+                >
                 {tier.featured && (
                   <span className="gradient-accent absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-semibold text-white shadow-lg shadow-indigo-500/30">
                     Most popular
@@ -153,20 +154,21 @@ export default function Pricing() {
                   {tier.cta}
                 </a>
 
-                <ul className="mt-7 space-y-3">
-                  {tier.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"
-                    >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">
-                        <CheckIcon className="h-3.5 w-3.5" />
-                      </span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                  <ul className="mt-7 space-y-3">
+                    {tier.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"
+                      >
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">
+                          <CheckIcon className="h-3.5 w-3.5" />
+                        </span>
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
             )
           })}
         </div>

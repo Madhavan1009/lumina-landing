@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown } from './Icons'
+import Reveal from './Reveal'
 
 type QA = { question: string; answer: string }
 
@@ -45,21 +46,21 @@ export default function FAQ() {
       className="scroll-mt-20 border-t border-slate-200 bg-slate-100/60 py-20 dark:border-white/5 dark:bg-white/[0.02] sm:py-28"
     >
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
-        <div className="text-center">
+        <Reveal className="text-center">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
             Frequently asked <span className="gradient-text">questions</span>
           </h2>
           <p className="mt-4 text-lg text-slate-600 dark:text-slate-400">
             Everything you need to know before you get started.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-12 space-y-3">
           {faqs.map((faq, i) => {
             const isOpen = open === i
             return (
+              <Reveal key={faq.question} delay={i * 60}>
               <div
-                key={faq.question}
                 className={`overflow-hidden rounded-xl border transition-colors duration-300 ${
                   isOpen
                     ? 'border-indigo-300 bg-indigo-50/60 dark:border-indigo-500/30 dark:bg-white/[0.04]'
@@ -93,6 +94,7 @@ export default function FAQ() {
                   </div>
                 </div>
               </div>
+              </Reveal>
             )
           })}
         </div>
