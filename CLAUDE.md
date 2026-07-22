@@ -4,7 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Lumina is a single-page marketing/landing site for a fictional AI note-taking app, built with Vite + React 18 + TypeScript + Tailwind CSS 3. It is a static site — no backend, router, or data fetching.
+This repo hosts two static front-ends built with Vite + React 18 + TypeScript + Tailwind CSS 3 (no backend or data fetching):
+
+- **Lumina** — the original single-page marketing/landing site for a fictional AI note-taking app.
+- **Nebula AI Console** — a premium, dark-mode glassmorphism dashboard for a fictional AI SaaS product, added under `src/dashboard/`.
+
+Routing is handled by `react-router-dom` in [src/main.tsx](src/main.tsx): `/` renders the Lumina landing ([src/App.tsx](src/App.tsx)) and `/dashboard` renders the Nebula console ([src/dashboard/Dashboard.tsx](src/dashboard/Dashboard.tsx)). `public/_redirects` provides the Netlify SPA fallback so deep links like `/dashboard` don't 404 on refresh.
 
 ## Commands
 
@@ -28,6 +33,12 @@ netlify deploy --prod --dir=dist
 Live URL: https://lumina-landing-130.netlify.app
 
 ## Architecture
+
+### Nebula AI Console (`src/dashboard/`)
+
+`Dashboard.tsx` composes the shell (`Sidebar`, `Topbar`) plus stacked sections from `sections/` (Hero → StatsCards → KnowledgeBase → Agents → Analytics → ActivityTimeline + QuickActions → DashFooter). All realistic sample content lives in `data.ts`. Reusable primitives are in `components/` (`GlassCard`, `AnimatedNumber`, `TrendBadge`, `SectionHeader`, `DashboardSkeleton`) and hand-rolled animated SVG charts in `components/charts/` (`AreaChart`, `LineChart`, `BarChart`, `PerformanceBars`, `Sparkline`). Icons are inline SVGs in `dashboard/icons.tsx` — the **no-icon-library** constraint applies here too. Animation uses **framer-motion** (`whileInView` + shared variants in `components/motion.ts`). The console is dark-only: `Dashboard.tsx` forces the `dark` class on mount and restores it on unmount. Design tokens (`.glass`, `.brand-text`, `.brand-fill`, `.brand-animate`, `.skeleton`) live in [src/index.css](src/index.css); dashboard keyframes (`gradient-pan`, `blob-drift`, `shimmer`, `ping-slow`) are in [tailwind.config.js](tailwind.config.js).
+
+### Lumina landing (`src/App.tsx`)
 
 The entire page is a flat composition of section components. [src/App.tsx](src/App.tsx) imports each section and renders them in visual order (Navbar → Hero → LogoCloud → Features → HowItWorks → Pricing → Testimonials → FAQ → CTA → Footer). To reorder or add a section, edit this one file. Each section lives in its own file under `src/components/` and owns its own content data as a module-level array/const — there is no shared content or config layer, so copy edits happen inside the relevant section component.
 

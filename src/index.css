@@ -37,6 +37,53 @@
   .card-border {
     @apply border border-white/10;
   }
+
+  /* ── Dashboard design system ─────────────────────────────── */
+
+  /* Glass surface — frosted panel used across the console. */
+  .glass {
+    @apply border border-white/[0.08] bg-white/[0.04] backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply border border-white/10 bg-white/[0.06] backdrop-blur-2xl;
+  }
+
+  /* Brand gradient text: purple → blue → cyan. */
+  .brand-text {
+    @apply bg-gradient-to-r from-violet-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent;
+  }
+  .brand-fill {
+    @apply bg-gradient-to-r from-violet-500 via-blue-500 to-cyan-400;
+  }
+
+  /* Animated multi-stop gradient backdrop for the hero. */
+  .brand-animate {
+    background-image: linear-gradient(
+      110deg,
+      #7c3aed 0%,
+      #4f46e5 30%,
+      #2563eb 55%,
+      #0891b2 80%,
+      #06b6d4 100%
+    );
+    background-size: 200% 200%;
+    @apply animate-gradient-pan;
+  }
+
+  /* Loading-skeleton shimmer sweep. */
+  .skeleton {
+    @apply relative overflow-hidden bg-white/[0.05];
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+  }
 }
 
 /* Custom scrollbar */
